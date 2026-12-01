@@ -41,3 +41,27 @@ Keep state in explicit owners; use typed operations and bounded queues, with det
 
 Suggested layout: `src/` domain and adapters; `tests/` fixtures; `formal/` models; `bench/` workloads; `docs/` evidence. See [Atto specification](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+### Components and ownership
+Desired-state store, reconciliation loop, node inventory, placement planner. Use typed messages, bounded queues and explicit state owners.
+
+### Algorithm and implementation order
+Reconcile desired replicas with observed generations, use stable workload IDs, deterministic bin-packing and bounded retries. Separate scheduler decisions from sandbox-only worker adapter.
+
+### Executable acceptance workload
+Schedule 10 mock tasks across 3 nodes, remove a node, reconcile desired replicas; test insufficient capacity and duplicate observations.
+
+### Formal obligations
+Check resource constraints, no duplicate active generation and convergence under stable capacity/observations. Record assumptions, model bounds and counterexamples; model evidence alone is not guest evidence.
+
+### Benchmark
+Placement latency, reconciliation iterations and resource utilization. Pin workload, source/compiler SHA, actual runner, allocations and peak memory.
+
+### Delivery gates
+- Implement deterministic Atto reference fixture and negative tests.
+- Execute real guest integration and failure-injection tests with bounded resources.
+- Run formal checks and qualify applicable backends independently; AOT and zero-guest-GC need measured evidence. Host-only and zero-step CI are not executed guest results.
+<!-- /atto-poc-implementation-v2 -->
